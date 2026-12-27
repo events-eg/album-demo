@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow" />
+<title>ألبوم العروسين | عمر &amp; مريم</title>
+<meta name="theme-color" content="#fffbea" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg-pearl:#fffbea; --bg-blush:#fff1c2;
+  --velvet-main:#3b2a00; --velvet-deep:#201500; --velvet-soft:#5a4100;
+  --surface-card:rgba(255,253,250,.94);
+  --gold-bright:#ffe14d; --gold:#f2b705; --gold-dark:#8a5d00;
+  --ink-dark:#2e2200; --ink-muted:#6b5a2a;
+  --border-gold:rgba(242,183,5,.42);
+  --shadow-soft:0 20px 55px rgba(59,42,0,.10);
+  --font-display:"Aref Ruqaa","Amiri",serif;
+  --font-serif:"Amiri",Georgia,serif;
+  --font-sans:"Cairo",system-ui,-apple-system,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;font-family:var(--font-sans);color:var(--ink-dark);line-height:1.7;
+  background:
+    radial-gradient(circle at 12% 6%,rgba(255,225,77,.30),transparent 42%),
+    radial-gradient(circle at 88% 0%,rgba(242,183,5,.16),transparent 38%),
+    linear-gradient(180deg,var(--bg-pearl),var(--bg-blush) 60%,var(--bg-pearl));
+  background-attachment:fixed;min-height:100vh;
+}
+.container{width:min(860px,100% - 28px);margin-inline:auto}
+header{padding:clamp(26px,7vw,44px) 0 8px;text-align:center}
+.kicker{display:inline-block;font-size:.84rem;font-weight:700;color:var(--gold-dark);letter-spacing:.6px}
+h1{font-family:var(--font-display);font-size:clamp(1.7rem,7.5vw,2.6rem);color:var(--velvet-main);margin:6px 0 4px;line-height:1.5}
+.sub{margin:0;color:var(--ink-muted);font-size:.9rem}
+.stat{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--border-gold);background:rgba(255,255,255,.65);font-weight:700;font-size:.86rem;color:var(--velvet-main)}
+.keep{display:flex;gap:10px;align-items:flex-start;margin:18px auto 0;max-width:44ch;padding:12px 14px;border-radius:16px;background:rgba(255,253,245,.8);border:1px solid var(--border-gold);font-size:.82rem;color:var(--ink-muted);text-align:right}
+.keep svg{flex:0 0 18px;width:18px;height:18px;color:var(--gold-dark);margin-top:3px}
+main{padding:clamp(18px,4vw,28px) 0 clamp(40px,9vw,70px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;border:1px solid var(--border-gold);background:#fffdf5;box-shadow:var(--shadow-soft);cursor:pointer;transition:transform .3s}
+.tile:active{transform:scale(.98)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .badge{position:absolute;inset-inline-start:8px;top:8px;background:rgba(32,21,0,.74);color:#fffdf8;font-size:.64rem;font-weight:700;padding:3px 9px;border-radius:999px;display:flex;align-items:center;gap:4px}
+.tile .badge svg{width:11px;height:11px}
+.tile .who{position:absolute;inset-inline:0;bottom:0;padding:14px 8px 6px;font-size:.66rem;font-weight:700;color:#fffdf8;background:linear-gradient(0deg,rgba(32,21,0,.74),transparent);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.skeleton{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.state{text-align:center;padding:48px 18px;background:var(--surface-card);border:1px solid var(--border-gold);border-radius:22px;box-shadow:var(--shadow-soft);margin-top:22px}
+.state h2{font-family:var(--font-serif);color:var(--velvet-main);margin:0 0 6px;font-size:1.25rem}
+.state p{margin:0;color:var(--ink-muted);font-size:.9rem}
+.state .ico{width:60px;height:60px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-bright),var(--gold-dark));color:#fffdf8}
+.state .ico svg{width:28px;height:28px}
+footer{text-align:center;font-size:.76rem;color:var(--ink-muted);padding-bottom:34px}
+footer b{font-family:var(--font-display);color:var(--gold-dark);font-size:.95rem}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(20,14,0,.93);display:none;flex-direction:column}
+.lb.show{display:flex}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;color:#fffdf8;font-size:.84rem;font-weight:600;gap:10px}
+.lb-bar a{color:#ffe14d;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.lb-bar button{background:rgba(255,255,255,.12);border:0;color:#fffdf8;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.lb-body{flex:1;display:grid;place-items:center;padding:0 10px 24px;min-height:0}
+.lb-body img,.lb-body video{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain}
+.spin{width:26px;height:26px;border:3px solid rgba(242,183,5,.3);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header class="container">
+  <span class="kicker">ألبوم العروسين · خاص</span>
+  <h1>عمر <span style="color:var(--gold)">&amp;</span> مريم</h1>
+  <p class="sub">الجمعة ١١ ديسمبر ٢٠٢٦ · قاعة الماسة</p>
+  <div class="stat" id="stat" hidden>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="16" height="12" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M8 8l1.5-3h5L16 8"/></svg>
+    <span id="stat-txt">—</span>
+  </div>
+  <div class="keep">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    <span>ده ألبومكم انتو الاتنين بس. الرابط ده مفتاحه — محدش تاني يقدر يفتحه أو يشوفه. الصور محفوظة ومش بتتمسح.</span>
+  </div>
+</header>
+
+<main class="container">
+  <div id="loading" class="state">
+    <div class="spin"></div>
+    <p style="margin-top:14px">بنجهّز الألبوم…</p>
+  </div>
+
+  <div id="error" class="state" hidden>
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg></div>
+    <h2>الرابط مش صحيح</h2>
+    <p>تأكد إنك فاتح لينك الألبوم الكامل اللي وصلك من دعوتي.</p>
+  </div>
+
+  <div id="empty" class="state" hidden>
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="16" height="12" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M8 8l1.5-3h5L16 8"/></svg></div>
+    <h2>لسه مفيش صور</h2>
+    <p>أول ما المعازيم يرفعوا صورهم من صفحة الدعوة، هتلاقيها هنا على طول.</p>
+  </div>
+
+  <div id="grid" class="grid" hidden></div>
+</main>
+
+<footer>ألبوم محفوظ ليكم من <b>دعوتي</b></footer>
+
+<div class="lb" id="lb">
+  <div class="lb-bar">
+    <button id="lb-close" aria-label="قفل">&times;</button>
+    <span id="lb-info"></span>
+    <a id="lb-dl" href="#" download>تحميل <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 19h14"/></svg></a>
+  </div>
+  <div class="lb-body" id="lb-body"></div>
+</div>
+
+<script>
+const ALBUM = {
+  url: 'https://shgvifocotlviejnfnir.supabase.co',
+  key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNoZ3ZpZm9jb3Rsdmllam5mbmlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyOTQ5MDAsImV4cCI6MjExMzg3MDkwMH0.Ce2IVUfvosq20J5TLxMrMsGiB0W9m8LF6ipsb8wz6v8',
+  bucket: 'dawati-albums'
+};
+const $ = (id) => document.getElementById(id);
+const ar = (n) => Number(n).toLocaleString('ar-EG');
+
+function tokenFromUrl(){
+  const u = new URL(location.href);
+  return (u.searchParams.get('t') || (u.hash || '').replace(/^#t?=/, '') || '').trim();
+}
+const VIEW_TOKEN = tokenFromUrl();
+
+async function rpc(fn, body){
+  const r = await fetch(ALBUM.url + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: { apikey: ALBUM.key, Authorization: 'Bearer ' + ALBUM.key, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error(fn + ' ' + r.status);
+  const t = await r.text();
+  return t ? JSON.parse(t) : null;
+}
+
+/* رابط موقّع لكل ملف — يحتاج مفتاح الألبوم في الهيدر */
+async function sign(path){
+  const r = await fetch(ALBUM.url + '/storage/v1/object/sign/' + ALBUM.bucket + '/' + path, {
+    method: 'POST',
+    headers: {
+      apikey: ALBUM.key, Authorization: 'Bearer ' + ALBUM.key,
+      'Content-Type': 'application/json', 'x-album-key': VIEW_TOKEN
+    },
+    body: JSON.stringify({ expiresIn: 86400 })
+  });
+  if (!r.ok) throw new Error('sign ' + r.status);
+  const j = await r.json();
+  return ALBUM.url + '/storage/v1' + j.signedURL;
+}
+
+function fmtSize(b){
+  if (!b) return '';
+  const mb = b / 1048576;
+  return mb >= 1 ? ar(mb.toFixed(1)) + ' ميجا' : ar(Math.max(1, Math.round(b / 1024))) + ' كيلو';
+}
+
+async function boot(){
+  if (!VIEW_TOKEN || VIEW_TOKEN.length < 12) { show('error'); return; }
+  let rows;
+  try {
+    rows = await rpc('dawati_album_view', { p_token: VIEW_TOKEN });
+  } catch (e) { show('error'); return; }
+  if (!Array.isArray(rows)) { show('error'); return; }
+  if (!rows.length) { show('empty'); return; }
+
+  $('stat').hidden = false;
+  $('stat-txt').textContent = 'وصل ' + ar(rows.length) + ' صورة وفيديو من المعازيم';
+  const grid = $('grid');
+  grid.hidden = false;
+  $('loading').hidden = true;
+
+  rows.forEach((row, i) => {
+    const isVideo = (row.mime || '').startsWith('video/');
+    const tile = document.createElement('div');
+    tile.className = 'tile skeleton';
+    tile.innerHTML = '<div style="display:grid;place-items:center;height:100%"><div class="spin"></div></div>';
+    grid.appendChild(tile);
+    sign(row.storage_path).then(url => {
+      tile.classList.remove('skeleton');
+      tile.innerHTML = (isVideo
+        ? '<video src="' + url + '#t=0.1" muted playsinline preload="metadata"></video><span class="badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> فيديو</span>'
+        : '<img src="' + url + '" alt="صورة من الفرح" loading="lazy" />')
+        + (row.uploader ? '<span class="who">' + escapeHtml(row.uploader) + '</span>' : '');
+      tile.addEventListener('click', () => openLB(url, isVideo, row, i));
+    }).catch(() => {
+      tile.classList.remove('skeleton');
+      tile.innerHTML = '<div style="display:grid;place-items:center;height:100%;font-size:.75rem;color:#6b5a2a;text-align:center;padding:8px">مش قادر يعرض<br>الملف ده</div>';
+    });
+  });
+}
+
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function show(which){
+  ['loading','error','empty','grid'].forEach(id => { $(id).hidden = (id !== which); });
+  if (which === 'grid') $('grid').hidden = false;
+}
+
+function openLB(url, isVideo, row, i){
+  $('lb').classList.add('show');
+  const body = $('lb-body');
+  body.innerHTML = isVideo
+    ? '<video src="' + url + '" controls playsinline autoplay></video>'
+    : '<img src="' + url + '" alt="صورة من الفرح" />';
+  $('lb-info').textContent = (row.uploader ? row.uploader + ' · ' : '') + fmtSize(row.size_bytes);
+  $('lb-dl').href = url;
+  $('lb-dl').setAttribute('download', (row.storage_path || 'photo').split('/').pop());
+  document.body.style.overflow = 'hidden';
+}
+$('lb-close').addEventListener('click', () => {
+  $('lb').classList.remove('show'); $('lb-body').innerHTML = ''; document.body.style.overflow = '';
+});
+$('lb').addEventListener('click', (e) => { if (e.target === $('lb')) $('lb-close').click(); });
+
+boot();
+</script>
+</body>
+</html>
