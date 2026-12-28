@@ -315,13 +315,31 @@ img{max-width:100%;display:block}
     <div class="container">
       <div class="section-header reveal">
         <span class="section-kicker">التهاني</span>
-        <h2 class="section-title">كلمات من قلوب الأحباب</h2>
+        <h2 class="section-title">كلمة من قلبك تسعدهم</h2>
+        <p class="section-sub">اكتب تهنئتك وهتوصل للعروسين وتتحفظ في ألبومهم — مش بتظهر لباقي المعازيم.</p>
       </div>
-      <div class="wishes" style="display:grid;gap:12px;margin-top:18px">
-        <article class="panel" style="margin-top:0;text-align:right"><p style="margin:0">ألف مبروك يا عمر ويا مريم، ربنا يجمع بينكم في خير.</p><div style="margin-top:8px;font-size:.84rem;font-weight:700;color:var(--gold-dark)">خالتكم أمل</div></article>
-        <article class="panel" style="margin-top:0;text-align:right"><p style="margin:0">فرحتنا بيكم مش مفهومة. عقبال أولادكم.</p><div style="margin-top:8px;font-size:.84rem;font-weight:700;color:var(--gold-dark)">هبة وكريم</div></article>
+      <div class="panel reveal">
+        <form id="wish-form" onsubmit="return false">
+          <div class="field">
+            <label for="wish-name">اسمك (اختياري)</label>
+            <input id="wish-name" type="text" maxlength="60" placeholder="مثال: عائلة الصباغ" />
+          </div>
+          <div class="field">
+            <label for="wish-text">تهنئتك</label>
+            <textarea id="wish-text" rows="3" maxlength="600" placeholder="اكتب تهنئتك للعروسين"></textarea>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-gold" id="wish-send">ابعت التهنئة للعروسين</button>
+            <a class="btn btn-outline" id="wish-wa" href="#" target="_blank" rel="noopener" hidden>ابعت كمان على واتساب</a>
+          </div>
+        </form>
+        <div class="done-card" id="wish-done">
+          <div class="done-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg></div>
+          <h3>وصلت تهنئتك 🤍</h3>
+          <p id="wish-done-txt">ربنا يسعدهم — تهنئتك بقت جوه ألبومهم.</p>
+        </div>
+        <p class="honest">تهنئتك بتتحفظ في ألبوم العروسين ومش بتظهر لأي حد تاني.</p>
       </div>
-      <p class="honest">تهاني تجريبية للنموذج.</p>
     </div>
   </section>
 
@@ -553,6 +571,33 @@ async function loadCount(){
     if (!info.allow_upload) { $('pick-btn').disabled = true; $('pick-btn').textContent = 'الرفع متوقف'; }
   } catch (e) { /* الشكل يفضل زي ما هو */ }
 }
+/* ===== التهاني ===== */
+const HOST_WHATSAPP = ''; // رقم صاحب الدعوة بصيغة دولية بدون + (مثال: 201012345678) — فاضي = مشاركة عامة
+$('wish-send').addEventListener('click', async () => {
+  const name = $('wish-name').value.trim();
+  const msg = $('wish-text').value.trim();
+  if (msg.length < 2) { toast('اكتب تهنئتك الأول 🤍'); $('wish-text').focus(); return; }
+  const btn = $('wish-send'); btn.disabled = true; btn.textContent = 'بيبعت…';
+  try {
+    await rpc('dawati_wish_add', { p_token: ALBUM.uploadToken, p_name: name || null, p_message: msg });
+    $('wish-done').classList.add('show');
+    $('wish-done-txt').textContent = name
+      ? ('شكراً يا ' + name + ' — تهنئتك بقت جوه ألبوم العروسين.')
+      : 'ربنا يسعدهم — تهنئتك بقت جوه ألبومهم.';
+    const text = 'تهنئة ليكم من ' + (name || 'معزوم') + ':\n' + msg;
+    const wa = $('wish-wa');
+    wa.href = HOST_WHATSAPP
+      ? ('https://wa.me/' + HOST_WHATSAPP + '?text=' + encodeURIComponent(text))
+      : ('https://wa.me/?text=' + encodeURIComponent(text));
+    wa.hidden = false;
+    $('wish-text').value = '';
+    $('wish-form').querySelector('#wish-text').blur();
+    toast('تم الحفظ 🤍');
+  } catch (e) {
+    toast('معلش، التهنئة مابعتتش. جرب تاني.');
+  }
+  btn.disabled = false; btn.textContent = 'ابعت التهنئة للعروسين';
+});
 loadCount();
 </script>
 </body>
