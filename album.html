@@ -56,6 +56,17 @@ main{padding:clamp(18px,4vw,28px) 0 clamp(40px,9vw,70px)}
 .state p{margin:0;color:var(--ink-muted);font-size:.9rem}
 .state .ico{width:60px;height:60px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-bright),var(--gold-dark));color:#fffdf8}
 .state .ico svg{width:28px;height:28px}
+/* wishes */
+.wishes-block{margin-top:clamp(30px,7vw,46px)}
+.wishes-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.wishes-head h2{font-family:var(--font-serif);color:var(--velvet-main);font-size:clamp(1.25rem,5vw,1.55rem);margin:0}
+.wishes-count{font-size:.78rem;color:var(--gold-dark);font-weight:700}
+.wish-list{display:grid;gap:10px}
+.wish-card{background:var(--surface-card);border:1px solid var(--border-gold);border-radius:18px;box-shadow:var(--shadow-soft);padding:14px 16px}
+.wish-card p{margin:0;font-size:.95rem;line-height:1.9;color:var(--ink-dark)}
+.wish-card .who{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.8rem;font-weight:700;color:var(--gold-dark)}
+.wish-card .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-bright),var(--gold-dark));color:#3b2a00;font-family:var(--font-serif);font-size:.9rem}
+.wish-empty{font-size:.84rem;color:var(--ink-muted);text-align:center;padding:14px;background:rgba(255,253,245,.7);border:1px dashed var(--border-gold);border-radius:16px}
 footer{text-align:center;font-size:.76rem;color:var(--ink-muted);padding-bottom:34px}
 footer b{font-family:var(--font-display);color:var(--gold-dark);font-size:.95rem}
 /* lightbox */
@@ -104,6 +115,14 @@ footer b{font-family:var(--font-display);color:var(--gold-dark);font-size:.95rem
   </div>
 
   <div id="grid" class="grid" hidden></div>
+
+  <section id="wishes-sec" class="wishes-block" hidden>
+    <div class="wishes-head">
+      <h2>التهاني</h2>
+      <span id="wish-count" class="wishes-count"></span>
+    </div>
+    <div id="wish-list" class="wish-list"></div>
+  </section>
 </main>
 
 <footer>ألبوم محفوظ ليكم من <b>دعوتي</b></footer>
@@ -164,8 +183,27 @@ function fmtSize(b){
   return mb >= 1 ? ar(mb.toFixed(1)) + ' ميجا' : ar(Math.max(1, Math.round(b / 1024))) + ' كيلو';
 }
 
+async function loadWishes(){
+  try {
+    const rows = await rpc('dawati_wish_list', { p_token: VIEW_TOKEN });
+    $('wishes-sec').hidden = false;
+    if (!Array.isArray(rows) || !rows.length) {
+      $('wish-count').textContent = '';
+      $('wish-list').innerHTML = '<p class="wish-empty">لسه مفيش تهاني — أول ما المعازيم يبعتوا، هتلاقيها هنا.</p>';
+      return;
+    }
+    $('wish-count').textContent = ar(rows.length) + ' تهنئة';
+    $('wish-list').innerHTML = rows.map(w => {
+      const nm = (w.name || 'معزوم').trim();
+      return '<article class="wish-card"><p>' + escapeHtml(w.message) + '</p>'
+        + '<div class="who"><span class="av">' + escapeHtml(nm.charAt(0)) + '</span>' + escapeHtml(nm) + '</div></article>';
+    }).join('');
+  } catch (e) { /* مفيش تهاني تتعرض */ }
+}
+
 async function boot(){
   if (!VIEW_TOKEN || VIEW_TOKEN.length < 12) { show('error'); return; }
+  loadWishes();
   let rows;
   try {
     rows = await rpc('dawati_album_view', { p_token: VIEW_TOKEN });
