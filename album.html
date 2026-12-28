@@ -59,7 +59,7 @@ main{padding:clamp(18px,4vw,28px) 0 clamp(40px,9vw,70px)}
 footer{text-align:center;font-size:.76rem;color:var(--ink-muted);padding-bottom:34px}
 footer b{font-family:var(--font-display);color:var(--gold-dark);font-size:.95rem}
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:80;background:rgba(20,14,0,.93);display:none;flex-direction:column}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(18,12,0,.985);display:none;flex-direction:column}
 .lb.show{display:flex}
 .lb-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;color:#fffdf8;font-size:.84rem;font-weight:600;gap:10px}
 .lb-bar a{color:#ffe14d;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-weight:700}
@@ -171,7 +171,12 @@ async function boot(){
     rows = await rpc('dawati_album_view', { p_token: VIEW_TOKEN });
   } catch (e) { show('error'); return; }
   if (!Array.isArray(rows)) { show('error'); return; }
-  if (!rows.length) { show('empty'); return; }
+  if (!rows.length) {
+    let exists = false;
+    try { exists = await rpc('dawati_album_exists', { p_token: VIEW_TOKEN }); } catch (e) {}
+    show(exists ? 'empty' : 'error');
+    return;
+  }
 
   $('stat').hidden = false;
   $('stat-txt').textContent = 'وصل ' + ar(rows.length) + ' صورة وفيديو من المعازيم';
