@@ -203,18 +203,16 @@ async function loadWishes(){
 
 async function boot(){
   if (!VIEW_TOKEN || VIEW_TOKEN.length < 12) { show('error'); return; }
+  let valid = false;
+  try { valid = await rpc('dawati_album_exists', { p_token: VIEW_TOKEN }); } catch (e) {}
+  if (!valid) { show('error'); return; }
   loadWishes();
   let rows;
   try {
     rows = await rpc('dawati_album_view', { p_token: VIEW_TOKEN });
   } catch (e) { show('error'); return; }
   if (!Array.isArray(rows)) { show('error'); return; }
-  if (!rows.length) {
-    let exists = false;
-    try { exists = await rpc('dawati_album_exists', { p_token: VIEW_TOKEN }); } catch (e) {}
-    show(exists ? 'empty' : 'error');
-    return;
-  }
+  if (!rows.length) { show('empty'); return; }
 
   $('stat').hidden = false;
   $('stat-txt').textContent = 'وصل ' + ar(rows.length) + ' صورة وفيديو من المعازيم';
