@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="robots" content="noindex,nofollow" />
-<title>ألبوم العروسين | عمر &amp; مريم</title>
+<title>ألبوم العروسين</title>
 <meta name="theme-color" content="#fffbea" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -84,8 +84,8 @@ footer b{font-family:var(--font-display);color:var(--gold-dark);font-size:.95rem
 <body>
 <header class="container">
   <span class="kicker">ألبوم العروسين · خاص</span>
-  <h1>عمر <span style="color:var(--gold)">&amp;</span> مريم</h1>
-  <p class="sub">الجمعة ٨ يناير ٢٠٢٧ · قاعة الماسة</p>
+  <h1 id="couple-h">ألبوم العروسين</h1>
+  <p class="sub" id="date-p"></p>
   <div class="stat" id="stat" hidden>
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="16" height="12" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M8 8l1.5-3h5L16 8"/></svg>
     <span id="stat-txt">—</span>
@@ -206,6 +206,19 @@ async function boot(){
   let valid = false;
   try { valid = await rpc('dawati_album_exists', { p_token: VIEW_TOKEN }); } catch (e) {}
   if (!valid) { show('error'); return; }
+  try {
+    const meta = await rpc('dawati_album_meta', { p_token: VIEW_TOKEN });
+    if (meta && meta.ok) {
+      const nm = (meta.couple || '').replace(' و', ' <span style="color:var(--gold)">&amp;</span> ');
+      $('couple-h').innerHTML = nm || 'ألبوم العروسين';
+      document.title = 'ألبوم العروسين | ' + (meta.couple || '');
+      if (meta.event_date) {
+        try {
+          $('date-p').textContent = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(meta.event_date + 'T00:00:00'));
+        } catch (e) { $('date-p').textContent = meta.event_date; }
+      }
+    }
+  } catch (e) {}
   loadWishes();
   let rows;
   try {
